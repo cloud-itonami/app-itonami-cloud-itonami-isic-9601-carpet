@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9601-carpet
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.carpetcareoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9601-carpet")
+  (:iri-base "https://itonami.cloud/ns/carpet-care-operations#")
+
+  (class :carpet-care-operations/CarpetIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:carpet-care-operations/DomainGovernedArtifact])
+    (:primary-key :carpet-care-operations/intakeId)
+    (:required [:carpet-care-operations/intakeId :carpet-care-operations/rugType :carpet-care-operations/dimensionsCm :carpet-care-operations/fiberComposition :carpet-care-operations/soilingLevel :carpet-care-operations/intakeTimestamp :carpet-care-operations/isOffPremises])
+    (:invariant "Every CarpetIntake must have a non-empty rugType and a valid intakeTimestamp before any phase can begin.")
+    (:meaning "fact-source"))
+
+  (class :carpet-care-operations/CleaningPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:carpet-care-operations/DomainGovernedArtifact])
+    (:primary-key :carpet-care-operations/phaseId)
+    (:required [:carpet-care-operations/phaseId :carpet-care-operations/phaseName :carpet-care-operations/durationMinutes :carpet-care-operations/startedAt :carpet-care-operations/completedAt :carpet-care-operations/isApproved :carpet-care-operations/operationId])
+    (:invariant "CleaningPhase transitions must follow the order: pre-treatment → wash → rinse → extract → dry; no phase may be skipped.")
+    (:meaning "state-machine"))
+
+  (class :carpet-care-operations/CareOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:carpet-care-operations/DomainGovernedArtifact])
+    (:primary-key :carpet-care-operations/operationId)
+    (:required [:carpet-care-operations/operationId :carpet-care-operations/status :carpet-care-operations/priority :carpet-care-operations/roboticsEnabled :carpet-care-operations/intakeId])
+    (:invariant "No CleaningPhase may be marked isApproved=true unless all applicable GovernorPolicies with severity 'block' have been satisfied.")
+    (:meaning "governance-enforcer"))
+
+  (class :carpet-care-operations/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:carpet-care-operations/DomainGovernedArtifact])
+    (:primary-key :carpet-care-operations/policyId)
+    (:required [:carpet-care-operations/policyId :carpet-care-operations/policyName :carpet-care-operations/ruleExpression :carpet-care-operations/isActive :carpet-care-operations/severity :carpet-care-operations/lastEvaluatedAt :carpet-care-operations/phaseId])
+    (:invariant "A CareOperation must have at least one linked CarpetIntake and cannot transition to 'completed' while any phase has status 'in-progress'.")
+    (:meaning "orchestrator"))
+
+  (class :carpet-care-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:carpet-care-operations/DomainGovernedArtifact])
+    (:primary-key :carpet-care-operations/entryId)
+    (:required [:carpet-care-operations/entryId :carpet-care-operations/eventType :carpet-care-operations/payloadHash :carpet-care-operations/occurredAt :carpet-care-operations/isVerified :carpet-care-operations/operationId])
+    (:invariant "AuditLedgerEntry entries are append-only; once isVerified=true, no field may be modified.")
+    (:meaning "audit-writer"))
+
+  (class :carpet-care-operations/ServiceRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:carpet-care-operations/DomainGovernedArtifact])
+    (:primary-key :carpet-care-operations/serviceId)
+    (:required [:carpet-care-operations/serviceId :carpet-care-operations/serviceName :carpet-care-operations/isicClass :carpet-care-operations/capacityPerDay :carpet-care-operations/isicAttributionNote :carpet-care-operations/isActive :carpet-care-operations/intakeId])
+    (:invariant "A ServiceRegistry entry must include an isicAttributionNote acknowledging the ISIC 9601 classification uncertainty.")
+    (:meaning "capability-catalog"))
+
+  (relation :carpet-care-operations/intakeHasOperation
+    (:from :carpet-care-operations/CarpetIntake)
+    (:to :carpet-care-operations/CareOperation)
+    (:foreign-key :carpet-care-operations/intakeId))
+
+  (relation :carpet-care-operations/operationContainsPhase
+    (:from :carpet-care-operations/CareOperation)
+    (:to :carpet-care-operations/CleaningPhase)
+    (:foreign-key :carpet-care-operations/operationId))
+
+  (relation :carpet-care-operations/phaseEvaluatedByPolicy
+    (:from :carpet-care-operations/CleaningPhase)
+    (:to :carpet-care-operations/GovernorPolicy)
+    (:foreign-key :carpet-care-operations/phaseId))
+
+  (relation :carpet-care-operations/operationLoggedInLedger
+    (:from :carpet-care-operations/CareOperation)
+    (:to :carpet-care-operations/AuditLedgerEntry)
+    (:foreign-key :carpet-care-operations/operationId))
+
+  (relation :carpet-care-operations/intakeRoutedToService
+    (:from :carpet-care-operations/CarpetIntake)
+    (:to :carpet-care-operations/ServiceRegistry)
+    (:foreign-key :carpet-care-operations/intakeId))
+
+  (action :carpet-care-operations/register-carpet-intake
+    (:target :carpet-care-operations/CarpetIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new carpet intake record when a rug is collected for off-premises cleaning."))
+
+  (action :carpet-care-operations/start-cleaning-phase
+    (:target :carpet-care-operations/CleaningPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new cleaning phase within an active care operation."))
+
+  (action :carpet-care-operations/approve-phase-completion
+    (:target :carpet-care-operations/CleaningPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a cleaning phase as completed and approved by the governor."))
+
+  (action :carpet-care-operations/record-audit-entry
+    (:target :carpet-care-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the audit ledger for transparency."))
+
+  (action :carpet-care-operations/activate-governor-policy
+    (:target :carpet-care-operations/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enable or disable a governance policy for enforcement."))
+
+  (action :carpet-care-operations/register-cleaning-service
+    (:target :carpet-care-operations/ServiceRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new cleaning service to the registry with ISIC attribution."))
+
+)
