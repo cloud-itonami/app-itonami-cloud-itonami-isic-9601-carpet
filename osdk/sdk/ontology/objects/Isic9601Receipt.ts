@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareOperation } from './CareOperation.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Isic9601SchemeEntry } from './Isic9601SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CleaningPhase {
+export namespace Isic9601Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationMinutes'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'operationId'
-    | 'phaseId'
-    | 'phaseName'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicablePolicies: GovernorPolicy.ObjectSet;
-    readonly parentOperation: $SingleLinkAccessor<CareOperation>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9601SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace CleaningPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'ReceiptId'
      */
-    readonly operationId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RootCid'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace CleaningPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CleaningPhase, CleaningPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9601Receipt, Isic9601Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CleaningPhase.Props = keyof CleaningPhase.Props,
-  > = $Osdk.Instance<CleaningPhase, OPTIONS, K>;
+    K extends keyof Isic9601Receipt.Props = keyof Isic9601Receipt.Props,
+  > = $Osdk.Instance<Isic9601Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CleaningPhase.Props = keyof CleaningPhase.Props,
+    K extends keyof Isic9601Receipt.Props = keyof Isic9601Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CleaningPhase extends $ObjectTypeDefinition {
+export interface Isic9601Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CleaningPhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Isic9601Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CleaningPhase.ObjectSet;
-    props: CleaningPhase.Props;
-    linksType: CleaningPhase.Links;
-    strictProps: CleaningPhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'CleaningPhase';
-    description: 'A discrete phase in the carpet cleaning workflow (pre-treatment, wash, rinse, extract, dry).';
-    displayName: 'Cleaning Phase';
+    objectSet: Isic9601Receipt.ObjectSet;
+    props: Isic9601Receipt.Props;
+    linksType: Isic9601Receipt.Links;
+    strictProps: Isic9601Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9601Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9601.';
+    displayName: 'ISIC-9601 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface CleaningPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicablePolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
-      parentOperation: $ObjectMetadata.Link<CareOperation, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9601SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface CleaningPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'ReceiptId'
        */
-      operationId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RootCid'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'SchemeEntryId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface CleaningPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CleaningPhase';
+    rid: 'ri.Isic9601Receipt';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CleaningPhase = {
+export const Isic9601Receipt = {
   type: 'object',
-  apiName: 'CleaningPhase',
+  apiName: 'Isic9601Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CleaningPhase',
+    rid: 'ri.Isic9601Receipt',
   },
-} satisfies CleaningPhase & { internalDoNotUseMetadata: { rid: string } } as CleaningPhase;
+} satisfies Isic9601Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9601Receipt;

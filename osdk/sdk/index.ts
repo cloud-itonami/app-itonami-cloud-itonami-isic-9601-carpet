@@ -1,23 +1,16 @@
-export {
-  activateGovernorPolicy,
-  approvePhaseCompletion,
-  recordAuditEntry,
-  registerCarpetIntake,
-  registerCleaningService,
-  startCleaningPhase,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CareOperation,
-  CarpetIntake,
-  CleaningPhase,
-  GovernorPolicy,
-  ServiceRegistry,
+  RepositoryAnchor,
+  Isic9601ConceptNode,
+  Isic9601CrosswalkEdge,
+  Isic9601Receipt,
+  Isic9601SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

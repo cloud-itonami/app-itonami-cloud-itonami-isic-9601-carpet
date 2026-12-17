@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CarpetIntake } from './CarpetIntake.js';
-import type { CleaningPhase } from './CleaningPhase.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic9601ConceptNode } from './Isic9601ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,33 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareOperation {
+export namespace Isic9601CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'operationId'
-    | 'priority'
-    | 'roboticsEnabled'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly intakeRecord: $SingleLinkAccessor<CarpetIntake>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly phases: CleaningPhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9601ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -65,33 +82,33 @@ export namespace CareOperation {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoboticsEnabled'
+     *   display name: 'TargetConceptCode'
      */
-    readonly roboticsEnabled: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,35 +124,35 @@ export namespace CareOperation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareOperation, CareOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9601CrosswalkEdge, Isic9601CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareOperation.Props = keyof CareOperation.Props,
-  > = $Osdk.Instance<CareOperation, OPTIONS, K>;
+    K extends keyof Isic9601CrosswalkEdge.Props = keyof Isic9601CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9601CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareOperation.Props = keyof CareOperation.Props,
+    K extends keyof Isic9601CrosswalkEdge.Props = keyof Isic9601CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareOperation extends $ObjectTypeDefinition {
+export interface Isic9601CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isic9601CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareOperation.ObjectSet;
-    props: CareOperation.Props;
-    linksType: CareOperation.Links;
-    strictProps: CareOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'CareOperation';
-    description: 'The top-level operation actor that orchestrates the full cleaning lifecycle for one intake.';
-    displayName: 'Care Operation';
+    objectSet: Isic9601CrosswalkEdge.ObjectSet;
+    props: Isic9601CrosswalkEdge.Props;
+    linksType: Isic9601CrosswalkEdge.Links;
+    strictProps: Isic9601CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9601CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9601 concepts to external registries.';
+    displayName: 'ISIC-9601 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,26 +160,42 @@ export interface CareOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakeRecord: $ObjectMetadata.Link<CarpetIntake, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      phases: $ObjectMetadata.Link<CleaningPhase, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9601ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,33 +217,33 @@ export interface CareOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'MappingRelation'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'RepositoryAnchorId'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoboticsEnabled'
+       *   display name: 'TargetConceptCode'
        */
-      roboticsEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetSchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,21 +257,21 @@ export interface CareOperation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CareOperation';
+    rid: 'ri.Isic9601CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareOperation = {
+export const Isic9601CrosswalkEdge = {
   type: 'object',
-  apiName: 'CareOperation',
+  apiName: 'Isic9601CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareOperation',
+    rid: 'ri.Isic9601CrosswalkEdge',
   },
-} satisfies CareOperation & { internalDoNotUseMetadata: { rid: string } } as CareOperation;
+} satisfies Isic9601CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9601CrosswalkEdge;
