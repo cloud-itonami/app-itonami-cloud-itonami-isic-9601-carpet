@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-9601-carpet" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-960-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.carpetcareoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic9601carpet" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic9601Carpet" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Carpet & Rug Cleaning Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for off-premises carpet and rug cleaning operations under ISIC 9601, covering intake, processing phases, governance, and audit." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/carpet-care-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-9601 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-9601: cloud-itonami-isic-9601-carpet" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic9601CarpetToRepositoryAnchor",
+    "fromObject": "Isic9601SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic9601CarpetToCanonicalParent",
+    "fromObject": "Isic9601SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-9601-carpet-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CarpetIntake": "intakeId",
-  "CleaningPhase": "phaseId",
-  "CareOperation": "operationId",
-  "GovernorPolicy": "policyId",
-  "AuditLedgerEntry": "entryId",
-  "ServiceRegistry": "serviceId"
+  "Isic9601SchemeEntry": "schemeEntryId",
+  "Isic9601ConceptNode": "conceptNodeId",
+  "Isic9601CrosswalkEdge": "crosswalkEdgeId",
+  "Isic9601Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-carpet-intake": {
-    "objectType": "CarpetIntake",
-    "primaryKey": "intakeId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic9601SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "start-cleaning-phase": {
-    "objectType": "CleaningPhase",
-    "primaryKey": "phaseId"
+  "register-concept-node": {
+    "objectType": "Isic9601ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-phase-completion": {
-    "objectType": "CleaningPhase",
-    "primaryKey": "phaseId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "activate-governor-policy": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "policyId"
-  },
-  "register-cleaning-service": {
-    "objectType": "ServiceRegistry",
-    "primaryKey": "serviceId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic9601CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
